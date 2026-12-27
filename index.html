@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ŞEHİR SÜRÜŞÜ</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg,#162b40,#050b12);
+  color: white;
+  font-family: Arial,sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.menu {
+  width: 90%;
+  max-width: 430px;
+  padding: 28px;
+  background: #142438;
+  border: 1px solid #405b76;
+  border-radius: 22px;
+}
+
+h1 { color: #ffb52e; }
+
+.araba {
+  font-size: 85px;
+  margin: 25px;
+}
+
+.menu button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffad24;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#mesaj { margin-top: 15px; color: #ffcb70; }
+
+#surusEkrani {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #8db8ce;
+  color: white;
+  display: none;
+  font-family: Arial,sans-serif;
+  overflow: hidden;
+}
+
+#gokyuzu {
+  position: absolute;
+  inset: 0 0 55%;
+  background: linear-gradient(#68a8d0,#d6e6ec);
+}
+
+#sehir {
+  position: absolute;
+  top: 30%;
+  width: 100%;
+  height: 25%;
+  background: repeating-linear-gradient(
+    90deg,#65717c 0 55px,#87939d 55px 95px
+  );
+}
+
+#yol {
+  position: absolute;
+  top: 45%;
+  bottom: 0;
+  left: 8%;
+  width: 84%;
+  background: #333;
+  clip-path: polygon(38% 0,62% 0,100% 100%,0 100%);
+}
+
+#serit {
+  position: absolute;
+  top: 47%;
+  bottom: 0;
+  left: 50%;
+  width: 5px;
+  background: repeating-linear-gradient(
+    to bottom,white 0 35px,transparent 35px 70px
+  );
+}
+
+#arac {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 85px;
+}
+
+#gosterge {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  padding: 12px;
+  background: #000b;
+  border-radius: 12px;
+  text-align: left;
+}
+
+#vitesler {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  display: grid;
+  grid-template-columns: repeat(2,42px);
+  gap: 5px;
+}
+
+#surusEkrani button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px;
+  font-weight: bold;
+  background: #ffad24;
+}
+
+#kontroller {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+#kontroller button {
+  padding: 17px 10px;
+}
+
+#cikis {
+  position: absolute;
+  top: 125px;
+  right: 10px;
+  background: #c33 !important;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu" id="anaMenu">
+  <h1>ŞEHİR SÜRÜŞÜ</h1>
+  <p>Türkiye Açık Dünya Sürüş Simülatörü</p>
+  <div class="araba">🏎️</div>
+  <h2>Toyota Supra MK4</h2>
+  <p>Başlangıç aracın</p>
+  <button onclick="basla()">OYUNA BAŞLA</button>
+  <button onclick="garaj()">GARAJ</button>
+  <div id="mesaj"></div>
+</div>
+
+<div id="surusEkrani">
+  <div id="gokyuzu"></div>
+  <div id="sehir"></div>
+  <div id="yol"></div>
+  <div id="serit"></div>
+  <div id="arac">🏎️</div>
+
+  <div id="gosterge">
+    <div>HIZ: <span id="hiz">0</span> km/h</div>
+    <div>MOTOR: <span id="motor">KAPALI</span></div>
+    <div>VİTES: <span id="vites">P</span></div>
+    <button onclick="kontak()">KONTAK</button>
+  </div>
+
+  <div id="vitesler">
+    <button onclick="vitesSec('R')">R</button>
+    <button onclick="vitesSec('1')">1</button>
+    <button onclick="vitesSec('2')">2</button>
+    <button onclick="vitesSec('3')">3</button>
+    <button onclick="vitesSec('4')">4</button>
+    <button onclick="vitesSec('5')">5</button>
+    <button onclick="vitesSec('6')">6</button>
+    <button onclick="vitesSec('N')">N</button>
+    <button onclick="vitesSec('P')">P</button>
+    <button onclick="vitesSec('D')">D</button>
+  </div>
+
+  <button id="cikis" onclick="oyundanCik()">MENÜ</button>
+
+  <div id="kontroller">
+    <button id="sol">⬅️ SOL</button>
+    <button id="fren">FREN</button>
+    <button id="gaz">GAZ</button>
+    <button id="sag">SAĞ ➡️</button>
+  </div>
+</div>
+
+<script src="oyun.js"></script>
+
+<script>
+function basla() {
+  document.getElementById("anaMenu").style.display = "none";
+  oyunuBaslat();
+}
+
+function garaj() {
+  document.getElementById("mesaj").textContent =
+    "Modifiye garajı hazırlanıyor! 🔧";
+}
+</script>
+
+</body>
+</html>

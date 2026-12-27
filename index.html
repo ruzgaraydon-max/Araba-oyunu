@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101820">
+<title>ŞEHİR SÜRÜŞÜ</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<!-- Açılış ekranı -->
+<div id="anaMenu">
+  <div class="menu-kutu">
+    <h1>ŞEHİR SÜRÜŞÜ</h1>
+    <p>GERÇEKÇİ SÜRÜŞ DENEYİMİ</p>
+    <button onclick="oyunuBaslat()">OYUNA BAŞLA</button>
+    <button onclick="garajiAc()">GARAJ</button>
+  </div>
+</div>
+
+<!-- Bilgi ekranı -->
+<div id="bilgi">
+  HIZ: 0 | VİTES: P | MOTOR: KAPALI
+</div>
+
+<button id="kontak" onclick="kontak()">🔑 KONTAK</button>
+
+<!-- Vitesler -->
+<div id="vitesler">
+  <button onclick="vitesSec('M')">M</button>
+  <button onclick="vitesSec('D')">D</button>
+  <button onclick="vitesSec('N')">N</button>
+  <button onclick="vitesSec('R')">R</button>
+  <button onclick="vitesSec('P')">P</button>
+</div>
+
+<!-- Kamera -->
+<button id="kamera" onclick="kameraDegistir()">KAMERA</button>
+
+<!-- Sürüş kontrolleri -->
+<div id="kontroller">
+  <div id="yon">
+    <button onclick="solaDon()">◀</button>
+    <button onclick="sagaDon()">▶</button>
+  </div>
+
+  <div id="pedallar">
+    <button id="fren" onclick="fren()">FREN</button>
+    <button id="gaz" onclick="gaz()">GAZ</button>
+  </div>
+</div>
+
+<!-- 3D ve oyun dosyaları -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="araba.js"></script>
+<script src="kamera.js"></script>
+<script src="sehir.js"></script>
+<script src="garaj.js"></script>
+<script src="oyun.js"></script>
+
+</body>
+</html>
